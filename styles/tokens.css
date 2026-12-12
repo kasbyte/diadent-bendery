@@ -26,6 +26,8 @@
   --border-subtle: #E4DFD5;
   --border-strong: #D2CBBF;
   --border-accent: rgba(26, 77, 69, 0.22);
+  --glass-bg: rgba(249, 247, 242, 0.86);
+  --glass-border: rgba(255, 255, 255, 0.72);
 
   /* Typography */
   --font-serif: 'Lora', Georgia, 'Times New Roman', serif;
@@ -64,7 +66,8 @@
 
   /* Z-index layers */
   --z-header: 100;
-  --z-mobile-nav: 120;
   --z-mobile-bar: 110;
+  --z-mobile-nav: 120;
+  --z-progress: 150;
   --z-toast: 200;
 }

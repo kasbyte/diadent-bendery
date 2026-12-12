@@ -1,0 +1,454 @@
+/* ==========================================================================
+   Diadent (ООО «Диа Дент») — Motion & Micro-Interactions
+   Warm Modern Minimalism · GPU-composited, accessible, zero layout thrash
+   ========================================================================== */
+
+:root {
+  --ease-cinematic: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.28, 0.64, 1);
+  --duration-reveal: 680ms;
+  --duration-stagger: 580ms;
+  --z-progress: 250;
+}
+
+/* ==========================================================================
+   1. Top Scroll Progress Hairline
+   ========================================================================== */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 2.5px;
+  z-index: var(--z-progress);
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    var(--accent-primary) 0%,
+    #24665B 62%,
+    var(--accent-warm) 100%
+  );
+  transform-origin: left center;
+  transform: scaleX(0);
+  opacity: 0;
+  will-change: transform;
+  transition: opacity 240ms ease;
+}
+
+.scroll-progress.is-active {
+  opacity: 1;
+}
+
+/* ==========================================================================
+   2. Staggered Scroll-Reveal Choreography
+   ========================================================================== */
+.reveal,
+[data-reveal] {
+  opacity: 0;
+  transform: translate3d(0, 22px, 0);
+  transition:
+    opacity var(--duration-reveal) var(--ease-cinematic),
+    transform var(--duration-reveal) var(--ease-cinematic);
+  will-change: opacity, transform;
+}
+
+[data-reveal='left'] {
+  transform: translate3d(-22px, 0, 0);
+}
+
+[data-reveal='right'] {
+  transform: translate3d(22px, 0, 0);
+}
+
+[data-reveal='scale'] {
+  transform: translate3d(0, 14px, 0) scale(0.975);
+}
+
+.reveal.is-visible,
+[data-reveal].is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+/* Automatic Stagger Choreography for Group Children */
+.stagger-ready > .stagger-item {
+  opacity: 0;
+  transform: translate3d(0, 16px, 0);
+  transition:
+    opacity var(--duration-stagger) var(--ease-cinematic),
+    transform var(--duration-stagger) var(--ease-cinematic);
+  transition-delay: calc(var(--stagger-index, 0) * var(--stagger-step, 70ms));
+  will-change: opacity, transform;
+}
+
+.stagger-ready.is-stagger-visible > .stagger-item {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+.week-strip.stagger-ready > .stagger-item {
+  --stagger-step: 45ms;
+  transform: translate3d(0, 10px, 0);
+}
+
+.week-strip.stagger-ready.is-stagger-visible > .week-day--off.stagger-item {
+  opacity: 0.52;
+}
+
+.service-list.stagger-ready > .stagger-item {
+  --stagger-step: 65ms;
+  transform: translate3d(0, 12px, 0);
+}
+
+/* ==========================================================================
+   3. Sliding Pill Indicator for Service Tabs
+   ========================================================================== */
+.service-tabs.has-slider {
+  position: relative;
+  isolation: isolate;
+}
+
+.service-tabs.has-slider .service-tab {
+  position: relative;
+  z-index: 1;
+  background-color: transparent;
+  box-shadow: none;
+  transition: color 240ms var(--ease-cinematic);
+}
+
+.service-tabs.has-slider .service-tab[aria-selected='true'] {
+  background-color: transparent;
+  box-shadow: none;
+  color: var(--text-on-dark);
+}
+
+.service-tabs__slider {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 0;
+  border-radius: var(--radius-pill);
+  background-color: var(--accent-primary);
+  box-shadow: 0 4px 14px rgba(26, 77, 69, 0.24);
+  pointer-events: none;
+  opacity: 0;
+  will-change: transform, width, height;
+  transition:
+    transform 420ms var(--ease-spring),
+    width 360ms var(--ease-cinematic),
+    height 360ms var(--ease-cinematic),
+    opacity 200ms ease;
+}
+
+.service-tabs__slider.is-ready {
+  opacity: 1;
+}
+
+.service-tabs__slider.is-instant {
+  transition: none !important;
+}
+
+/* ==========================================================================
+   4. Panel Crossfade & Slide-Up (Service Panels & Triage Result)
+   ========================================================================== */
+@keyframes diadentPanelEnter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes diadentTriageEnter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0) scale(0.992);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.service-panel.is-panel-entering {
+  animation: diadentPanelEnter 420ms var(--ease-cinematic) both;
+}
+
+.triage-result.is-triage-entering {
+  animation: diadentTriageEnter 380ms var(--ease-cinematic) both;
+}
+
+/* ==========================================================================
+   5. Scroll-Linked Parallax & Gentle Scale Settle
+   ========================================================================== */
+.hero__frame,
+.process-visual__frame {
+  overflow: hidden;
+}
+
+.hero__frame img,
+.process-visual__frame img {
+  transform-origin: center center;
+  will-change: transform;
+}
+
+.hero__frame.has-parallax img,
+.process-visual__frame.has-parallax img {
+  transform: translate3d(0, var(--parallax-y, 0px), 0) scale(var(--parallax-scale, 1.055));
+}
+
+/* ==========================================================================
+   6. Magnetic Hover Lift & Radial Cursor Sheen (Pointer Devices Only)
+   ========================================================================== */
+@media (hover: hover) and (pointer: fine) {
+  .btn--primary,
+  .step-card,
+  .phone-card,
+  .pillar,
+  .standard-card {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+  }
+
+  .btn--primary::before,
+  .step-card::before,
+  .phone-card::before,
+  .pillar::before,
+  .standard-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 280ms var(--ease-cinematic);
+  }
+
+  .btn--primary::before {
+    background: radial-gradient(
+      140px circle at var(--mx, 50%) var(--my, 50%),
+      rgba(249, 247, 242, 0.24),
+      transparent 68%
+    );
+  }
+
+  .step-card::before,
+  .phone-card::before,
+  .pillar::before,
+  .standard-card::before {
+    background: radial-gradient(
+      280px circle at var(--mx, 50%) var(--my, 50%),
+      rgba(184, 138, 90, 0.11),
+      transparent 68%
+    );
+  }
+
+  .btn--primary:hover::before,
+  .step-card:hover::before,
+  .phone-card:hover::before,
+  .pillar:hover::before,
+  .standard-card:hover::before {
+    opacity: 1;
+  }
+
+  .btn--primary > *,
+  .step-card > *,
+  .phone-card > *,
+  .pillar > *,
+  .standard-card > * {
+    position: relative;
+    z-index: 1;
+  }
+
+  .btn--primary.is-magnetic,
+  .step-card.is-magnetic,
+  .phone-card.is-magnetic,
+  .pillar.is-magnetic,
+  .standard-card.is-magnetic {
+    transition:
+      transform 260ms var(--ease-cinematic),
+      background-color var(--duration-fast) var(--ease-out),
+      color var(--duration-fast) var(--ease-out),
+      border-color var(--duration-fast) var(--ease-out),
+      box-shadow 280ms var(--ease-cinematic);
+    will-change: transform;
+  }
+
+  .btn--primary.is-magnetic:hover {
+    transform: translate3d(var(--mag-x, 0px), calc(var(--mag-y, 0px) - 2px), 0);
+  }
+
+  .btn--primary.is-magnetic:active {
+    transform: translate3d(0, 1px, 0) scale(0.985);
+  }
+
+  .step-card.is-magnetic:hover,
+  .phone-card.is-magnetic:hover,
+  .standard-card.is-magnetic:hover {
+    transform: translate3d(var(--mag-x, 0px), calc(var(--mag-y, 0px) - 3px), 0);
+    box-shadow: var(--shadow-md);
+  }
+
+  .pillar.is-magnetic {
+    border-radius: var(--radius-md);
+  }
+
+  .pillar.is-magnetic:hover {
+    transform: translate3d(var(--mag-x, 0px), calc(var(--mag-y, 0px) - 2px), 0);
+  }
+}
+
+/* ==========================================================================
+   7. Live Pulse Ring & Smooth FAQ Height/Opacity Reveal
+   ========================================================================== */
+@keyframes diadentPulseRing {
+  0% {
+    transform: scale(1);
+    opacity: 0.7;
+  }
+  70% {
+    transform: scale(2.45);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(2.45);
+    opacity: 0;
+  }
+}
+
+.status-dot--open,
+.live-badge--open .live-badge__dot {
+  position: relative;
+}
+
+.status-dot--open::after,
+.live-badge--open .live-badge__dot::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  pointer-events: none;
+  will-change: transform, opacity;
+  animation: diadentPulseRing 2.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.status-dot--open::after {
+  background-color: var(--status-open);
+}
+
+.live-badge--open .live-badge__dot::after {
+  background-color: #B4F5D6;
+}
+
+/* Smooth FAQ Panel Height & Opacity Reveal */
+.faq-list.has-faq-motion .faq-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  padding-top: 0;
+  padding-bottom: 0;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    grid-template-rows 340ms var(--ease-cinematic),
+    opacity 240ms ease,
+    padding-bottom 340ms var(--ease-cinematic),
+    visibility 0s linear 340ms;
+}
+
+.faq-list.has-faq-motion .faq-panel[hidden] {
+  display: grid;
+}
+
+.faq-list.has-faq-motion .faq-item[data-open='true'] .faq-panel {
+  grid-template-rows: 1fr;
+  padding-bottom: 1.375rem;
+  opacity: 1;
+  visibility: visible;
+  transition:
+    grid-template-rows 380ms var(--ease-cinematic),
+    opacity 320ms ease 50ms,
+    padding-bottom 380ms var(--ease-cinematic),
+    visibility 0s linear 0s;
+}
+
+.faq-list.has-faq-motion .faq-panel__content {
+  overflow: hidden;
+  min-height: 0;
+  transform: translate3d(0, -6px, 0);
+  transition: transform 360ms var(--ease-cinematic);
+}
+
+.faq-list.has-faq-motion .faq-item[data-open='true'] .faq-panel__content {
+  transform: translate3d(0, 0, 0);
+}
+
+/* ==========================================================================
+   8. Complete Accessibility — Reduced Motion Disablement
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  .scroll-progress {
+    transition: none !important;
+  }
+
+  .reveal,
+  [data-reveal],
+  .stagger-ready > .stagger-item {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+    will-change: auto !important;
+  }
+
+  .week-strip.stagger-ready > .week-day--off.stagger-item {
+    opacity: 0.52 !important;
+  }
+
+  .service-tabs__slider {
+    transition: none !important;
+  }
+
+  .service-panel.is-panel-entering,
+  .triage-result.is-triage-entering {
+    animation: none !important;
+  }
+
+  .hero__frame.has-parallax img,
+  .process-visual__frame.has-parallax img {
+    transform: none !important;
+    will-change: auto !important;
+  }
+
+  .btn--primary::before,
+  .step-card::before,
+  .phone-card::before,
+  .pillar::before,
+  .standard-card::before {
+    display: none !important;
+  }
+
+  .btn--primary.is-magnetic:hover,
+  .btn--primary.is-magnetic:active,
+  .step-card.is-magnetic:hover,
+  .phone-card.is-magnetic:hover,
+  .pillar.is-magnetic:hover,
+  .standard-card.is-magnetic:hover {
+    transform: none !important;
+  }
+
+  .status-dot--open::after,
+  .live-badge--open .live-badge__dot::after {
+    animation: none !important;
+    display: none !important;
+  }
+
+  .faq-list.has-faq-motion .faq-panel,
+  .faq-list.has-faq-motion .faq-panel__content {
+    transition: none !important;
+    transform: none !important;
+  }
+}

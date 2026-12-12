@@ -2,7 +2,7 @@
   'use strict';
 
   function initServiceTabs() {
-    const tablist = document.querySelector('[role="tablist"]');
+    const tablist = document.querySelector('.service-tabs[role="tablist"]') || document.querySelector('[role="tablist"]');
     if (!tablist) return;
 
     const tabs = Array.from(tablist.querySelectorAll('[role="tab"]'));
@@ -20,6 +20,12 @@
       if (shouldFocus && tabs[index]) {
         tabs[index].focus();
       }
+      tablist.dispatchEvent(
+        new CustomEvent('diadent:service-tab-change', {
+          bubbles: true,
+          detail: { index, tab: tabs[index], panel: panels[index] },
+        })
+      );
     }
 
     tabs.forEach((tab, idx) => {
@@ -41,13 +47,73 @@
       });
     });
 
-    // Deep link buttons from Hero or Pillars to specific service tab
+    // Deep link buttons from Hero, Pillars, or Quick Triage to specific service tab
     document.querySelectorAll('[data-open-service]').forEach((trigger) => {
       trigger.addEventListener('click', () => {
         const targetId = trigger.getAttribute('data-open-service');
         const idx = tabs.findIndex((t) => t.id === targetId);
         if (idx !== -1) {
           activateTab(idx, false);
+        }
+      });
+    });
+  }
+
+  function initTriage() {
+    const group = document.querySelector('.triage-pills');
+    if (!group) return;
+
+    const pills = Array.from(group.querySelectorAll('.triage-pill[data-triage]'));
+    const panels = Array.from(document.querySelectorAll('.triage-result[data-triage-panel]'));
+    if (!pills.length || !panels.length) return;
+
+    function selectTriage(index, shouldFocus) {
+      const activePill = pills[index];
+      if (!activePill) return;
+
+      const key = activePill.getAttribute('data-triage');
+      let activePanel = null;
+
+      pills.forEach((pill, idx) => {
+        const isCurrent = idx === index;
+        pill.classList.toggle('is-active', isCurrent);
+        pill.setAttribute('aria-pressed', String(isCurrent));
+      });
+
+      panels.forEach((panel) => {
+        const match = panel.getAttribute('data-triage-panel') === key;
+        panel.hidden = !match;
+        if (match) {
+          activePanel = panel;
+        }
+      });
+
+      if (shouldFocus) {
+        activePill.focus();
+      }
+
+      document.dispatchEvent(
+        new CustomEvent('diadent:triage-change', {
+          detail: { key, pill: activePill, panel: activePanel },
+        })
+      );
+    }
+
+    pills.forEach((pill, idx) => {
+      pill.addEventListener('click', () => selectTriage(idx, false));
+      pill.addEventListener('keydown', (event) => {
+        if (event.key === 'ArrowRight' || event.key === 'ArrowDown') {
+          event.preventDefault();
+          selectTriage((idx + 1) % pills.length, true);
+        } else if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') {
+          event.preventDefault();
+          selectTriage((idx - 1 + pills.length) % pills.length, true);
+        } else if (event.key === 'Home') {
+          event.preventDefault();
+          selectTriage(0, true);
+        } else if (event.key === 'End') {
+          event.preventDefault();
+          selectTriage(pills.length - 1, true);
         }
       });
     });
@@ -124,6 +190,7 @@
 
   document.addEventListener('DOMContentLoaded', () => {
     initServiceTabs();
+    initTriage();
     initFAQ();
     initMobileMenu();
     initReveal();

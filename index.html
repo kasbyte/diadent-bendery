@@ -20,6 +20,7 @@
 
   <link rel="stylesheet" href="styles/tokens.css">
   <link rel="stylesheet" href="styles/main.css">
+  <link rel="stylesheet" href="styles/animations.css">
 
   <script type="application/ld+json">
   {
@@ -153,10 +154,14 @@
                 height="768"
                 fetchpriority="high"
               >
+              <div class="hero__badge" aria-label="Ориентир клиники">
+                <span class="hero__badge-dot" aria-hidden="true"></span>
+                <span>Борисовка · напротив школы №&nbsp;13</span>
+              </div>
             </div>
             <div class="hero__caption">
               <span>ООО «Диа Дент» · микрорайон Борисовка</span>
-              <span>Ориентир: напротив школы № 13</span>
+              <span>Пломбы · Коронки · Импланты</span>
             </div>
           </div>
         </div>
@@ -178,6 +183,168 @@
             <span class="pillar__title">Имплантация зубов</span>
             <span class="pillar__text">Надёжное восстановление утраченных зубов без обточки соседних.</span>
           </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Quick Triage Section ("Что вас беспокоит?") -->
+    <section class="triage-section" id="triage" aria-labelledby="triage-heading">
+      <div class="container">
+        <div class="triage-shell reveal">
+          <div class="triage-header">
+            <div>
+              <span class="eyebrow">Быстрый ориентир перед звонком</span>
+              <h2 id="triage-heading">Что вас беспокоит?</h2>
+              <p class="triage-header__lead">
+                Выберите вашу ситуацию — подскажем подходящее направление, ориентир по визитам и что удобно сказать врачу в окно записи 21:00–22:00.
+              </p>
+            </div>
+          </div>
+
+          <div class="triage-pills" role="group" aria-label="Выберите вашу ситуацию">
+            <button
+              type="button"
+              class="triage-pill is-active"
+              id="triage-btn-pain"
+              data-triage="pain"
+              aria-pressed="true"
+              aria-controls="triage-panel-pain"
+            >
+              Боль или кариес
+            </button>
+            <button
+              type="button"
+              class="triage-pill"
+              id="triage-btn-chip"
+              data-triage="chip"
+              aria-pressed="false"
+              aria-controls="triage-panel-chip"
+            >
+              Скол / разрушенный зуб
+            </button>
+            <button
+              type="button"
+              class="triage-pill"
+              id="triage-btn-missing"
+              data-triage="missing"
+              aria-pressed="false"
+              aria-controls="triage-panel-missing"
+            >
+              Отсутствует зуб
+            </button>
+            <button
+              type="button"
+              class="triage-pill"
+              id="triage-btn-old"
+              data-triage="old"
+              aria-pressed="false"
+              aria-controls="triage-panel-old"
+            >
+              Старая пломба или коронка
+            </button>
+          </div>
+
+          <div class="triage-results" aria-live="polite">
+            <!-- Triage 1: Pain or Caries -->
+            <div class="triage-result" id="triage-panel-pain" data-triage-panel="pain">
+              <div class="triage-result__main">
+                <span class="triage-result__badge">Рекомендуемое направление · Пломбы</span>
+                <h3 class="triage-result__title">Терапевтическое лечение и световая пломба</h3>
+                <p class="triage-result__desc">
+                  При реакции на холодное или сладкое, потемнении эмали или дискомфорте важно не откладывать осмотр — на раннем этапе зуб удаётся сохранить живым за один спокойный визит.
+                </p>
+                <div class="triage-result__actions">
+                  <a href="#services" class="btn btn--primary btn--sm" data-open-service="tab-fillings">Подробнее о пломбах</a>
+                  <a href="#booking" class="btn btn--ghost btn--sm">Перейти к записи</a>
+                </div>
+              </div>
+              <dl class="triage-result__meta">
+                <div class="triage-meta-item">
+                  <dt>Обычно визитов</dt>
+                  <dd>1 спокойный приём (при глубоком воспалении — по показаниям врача)</dd>
+                </div>
+                <div class="triage-meta-item">
+                  <dt>Что сказать при звонке (21:00–22:00)</dt>
+                  <dd>Есть ли острая боль, реакция на температуру и как давно появился дискомфорт.</dd>
+                </div>
+              </dl>
+            </div>
+
+            <!-- Triage 2: Chipped / Broken Tooth -->
+            <div class="triage-result" id="triage-panel-chip" data-triage-panel="chip" hidden>
+              <div class="triage-result__main">
+                <span class="triage-result__badge">Рекомендуемое направление · Коронки</span>
+                <h3 class="triage-result__title">Коронка или художественная реставрация</h3>
+                <p class="triage-result__desc">
+                  Небольшой скол можно аккуратно восстановить световым композитом. Если разрушено больше половины зуба, надёжнее защитить его коронкой из металлокерамики или диоксида циркония, чтобы избежать раскола корня.
+                </p>
+                <div class="triage-result__actions">
+                  <a href="#services" class="btn btn--primary btn--sm" data-open-service="tab-crowns">Подробнее о коронках</a>
+                  <a href="#booking" class="btn btn--ghost btn--sm">Перейти к записи</a>
+                </div>
+              </div>
+              <dl class="triage-result__meta">
+                <div class="triage-meta-item">
+                  <dt>Обычно визитов</dt>
+                  <dd>1 визит при реставрации; 2–3 визита при изготовлении коронки</dd>
+                </div>
+                <div class="triage-meta-item">
+                  <dt>Что сказать при звонке (21:00–22:00)</dt>
+                  <dd>Какой зуб скололся (передний или жевательный) и мешает ли острый край при накусывании.</dd>
+                </div>
+              </dl>
+            </div>
+
+            <!-- Triage 3: Missing Tooth -->
+            <div class="triage-result" id="triage-panel-missing" data-triage-panel="missing" hidden>
+              <div class="triage-result__main">
+                <span class="triage-result__badge">Рекомендуемое направление · Импланты</span>
+                <h3 class="triage-result__title">Имплантация или мостовидное протезирование</h3>
+                <p class="triage-result__desc">
+                  Имплантация восстанавливает утраченный зуб без обточки здоровых соседних и помогает сохранить объём костной ткани. На очной консультации врач оценит ситуацию и предложит оптимальный поэтапный план.
+                </p>
+                <div class="triage-result__actions">
+                  <a href="#services" class="btn btn--primary btn--sm" data-open-service="tab-implants">Подробнее об имплантах</a>
+                  <a href="#booking" class="btn btn--ghost btn--sm">Перейти к записи</a>
+                </div>
+              </div>
+              <dl class="triage-result__meta">
+                <div class="triage-meta-item">
+                  <dt>Обычно визитов</dt>
+                  <dd>Поэтапно: консультация → установка имплантата → фиксация постоянной коронки</dd>
+                </div>
+                <div class="triage-meta-item">
+                  <dt>Что сказать при звонке (21:00–22:00)</dt>
+                  <dd>Сколько зубов отсутствует и как давно было удаление — это поможет спланировать консультацию.</dd>
+                </div>
+              </dl>
+            </div>
+
+            <!-- Triage 4: Old Filling or Crown -->
+            <div class="triage-result" id="triage-panel-old" data-triage-panel="old" hidden>
+              <div class="triage-result__main">
+                <span class="triage-result__badge">Рекомендуемое направление · Пломбы и коронки</span>
+                <h3 class="triage-result__title">Аккуратная замена старой пломбы или коронки</h3>
+                <p class="triage-result__desc">
+                  Со временем под старой реставрацией может появиться микрощель, потемнение края или вторичный кариес. Своевременная замена возвращает герметичность, комфортный прикус и естественный вид зуба.
+                </p>
+                <div class="triage-result__actions">
+                  <a href="#services" class="btn btn--primary btn--sm" data-open-service="tab-fillings">Смотреть пломбы</a>
+                  <a href="#services" class="btn btn--secondary btn--sm" data-open-service="tab-crowns">Смотреть коронки</a>
+                </div>
+              </div>
+              <dl class="triage-result__meta">
+                <div class="triage-meta-item">
+                  <dt>Обычно визитов</dt>
+                  <dd>Обычно 1 визит для замены пломбы; 2–3 визита для новой коронки</dd>
+                </div>
+                <div class="triage-meta-item">
+                  <dt>Что сказать при звонке (21:00–22:00)</dt>
+                  <dd>Что нужна замена старой пломбы или коронки, есть ли шаткость или реакция при жевании.</dd>
+                </div>
+              </dl>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -579,6 +746,53 @@
       </div>
     </section>
 
+    <!-- Standards Section ("Стандарты приёма") -->
+    <section class="section" id="standards" aria-labelledby="standards-heading">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow">Подход клиники</span>
+          <h2 id="standards-heading">Стандарты приёма</h2>
+          <p class="lead">
+            Четыре принципа, на которых строится каждый визит в стоматологию «Диадент» на Борисовке.
+          </p>
+        </div>
+
+        <div class="standards-grid reveal">
+          <article class="standard-card">
+            <span class="standard-card__num" aria-hidden="true">01</span>
+            <h3 class="standard-card__title">Без спешки и потока</h3>
+            <p class="standard-card__text">
+              Выделенный вечерний час для записи освобождает дневной приём от телефонных звонков — всё внимание уделяется только вам.
+            </p>
+          </article>
+
+          <article class="standard-card">
+            <span class="standard-card__num" aria-hidden="true">02</span>
+            <h3 class="standard-card__title">Современная анестезия</h3>
+            <p class="standard-card__text">
+              Бережное обезболивание подбирается индивидуально, чтобы лечение кариеса, подготовка под коронку и имплантация проходили спокойно.
+            </p>
+          </article>
+
+          <article class="standard-card">
+            <span class="standard-card__num" aria-hidden="true">03</span>
+            <h3 class="standard-card__title">Честный план до лечения</h3>
+            <p class="standard-card__text">
+              После очного осмотра врач объясняет состояние зуба, доступные варианты восстановления, количество визитов и ориентиры по стоимости.
+            </p>
+          </article>
+
+          <article class="standard-card">
+            <span class="standard-card__num" aria-hidden="true">04</span>
+            <h3 class="standard-card__title">Точный прикус и эстетика</h3>
+            <p class="standard-card__text">
+              Внимательная подгонка контактов, формы и оттенка — чтобы пломба, коронка или имплантат ощущались как собственный зуб.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
     <!-- FAQ Section -->
     <section class="section section--surface" id="faq">
       <div class="container">
@@ -761,5 +975,6 @@
 
   <script src="scripts/booking.js" defer></script>
   <script src="scripts/ui.js" defer></script>
+  <script src="scripts/animations.js" defer></script>
 </body>
 </html>
