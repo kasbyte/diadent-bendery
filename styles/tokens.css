@@ -1,0 +1,70 @@
+:root {
+  /* Color Palette — Warm Modern Minimalism */
+  --bg-canvas: #F9F7F2;
+  --bg-surface: #FFFFFF;
+  --bg-sage: #EDF2EF;
+  --bg-sage-strong: #DCE7E1;
+  --bg-sand: #F3EEE4;
+
+  --accent-primary: #1A4D45;
+  --accent-hover: #133A34;
+  --accent-deep: #0E2B26;
+  --accent-warm: #B88A5A;
+  --accent-warm-soft: rgba(184, 138, 90, 0.14);
+
+  --status-open: #1F7A54;
+  --status-open-bg: #E6F4ED;
+  --status-closed: #8C5E35;
+  --status-closed-bg: #F6EFE6;
+
+  --text-primary: #1C2422;
+  --text-secondary: #3E4A47;
+  --text-muted: #5C6B67;
+  --text-on-dark: #F9F7F2;
+  --text-on-dark-muted: rgba(249, 247, 242, 0.78);
+
+  --border-subtle: #E4DFD5;
+  --border-strong: #D2CBBF;
+  --border-accent: rgba(26, 77, 69, 0.22);
+
+  /* Typography */
+  --font-serif: 'Lora', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+  --text-xs: 0.8125rem;   /* 13px */
+  --text-sm: 0.9375rem;   /* 15px */
+  --text-base: 1rem;      /* 16px */
+  --text-lg: 1.125rem;    /* 18px */
+  --text-xl: 1.375rem;    /* 22px */
+  --text-2xl: clamp(1.625rem, 2.4vw, 2.25rem);
+  --text-3xl: clamp(2.125rem, 3.8vw, 3.25rem);
+
+  /* Layout & Spacing */
+  --container-max: 1180px;
+  --section-py: clamp(4rem, 7vw, 6.5rem);
+  --gutter: clamp(1.125rem, 3vw, 2rem);
+
+  /* Radii */
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 22px;
+  --radius-xl: 28px;
+  --radius-pill: 999px;
+
+  /* Shadows */
+  --shadow-sm: 0 2px 10px rgba(28, 36, 34, 0.04);
+  --shadow-md: 0 12px 32px rgba(28, 36, 34, 0.06), 0 2px 6px rgba(28, 36, 34, 0.03);
+  --shadow-lg: 0 24px 56px rgba(20, 42, 38, 0.10), 0 4px 12px rgba(20, 42, 38, 0.04);
+
+  /* Transitions */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 180ms;
+  --duration-base: 280ms;
+  --duration-slow: 520ms;
+
+  /* Z-index layers */
+  --z-header: 100;
+  --z-mobile-nav: 120;
+  --z-mobile-bar: 110;
+  --z-toast: 200;
+}

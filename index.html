@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Стоматология «Диадент» в Бендерах (Борисовка) — пломбы, коронки, импланты</title>
+  <meta name="description" content="Стоматологическая клиника «Диадент» (ООО «Диа Дент») в г. Бендеры, микрорайон Борисовка, ул. 50 лет ВЛКСМ, 6А (напротив школы № 13). Пломбы, коронки и импланты. Запись по телефону 0 (552) 2-25-93 с 21:00 до 22:00 (кроме Пт и Сб).">
+  <meta name="theme-color" content="#1A4D45">
+
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:title" content="Стоматология «Диадент» — Бендеры, Борисовка">
+  <meta property="og:description" content="Пломбы, коронки и импланты. ул. 50 лет ВЛКСМ, 6А (напротив школы № 13). Запись строго с 21:00 до 22:00 (кроме Пт и Сб) по тел. 0 (552) 2-25-93.">
+
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles/tokens.css">
+  <link rel="stylesheet" href="styles/main.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Dentist",
+    "name": "Диадент",
+    "legalName": "ООО «Диа Дент»",
+    "description": "Стоматология в Бендерах (микрорайон Борисовка): пломбы, коронки, импланты.",
+    "telephone": ["+37355222593", "+37377865796"],
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Бендеры",
+      "streetAddress": "ул. 50 лет ВЛКСМ, 6А (микрорайон Борисовка, напротив школы № 13)"
+    },
+    "geo": {
+      "@type": "GeoCoordinates",
+      "latitude": 46.828914,
+      "longitude": 29.457905
+    },
+    "medicalSpecialty": ["RestorativeDentistry", "Prosthodontics", "Implantology"]
+  }
+  </script>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="site-header" id="top">
+    <div class="container site-header__inner">
+      <a href="#top" class="brand" aria-label="Стоматология Диадент — на главную">
+        <img src="assets/favicon.svg" alt="" class="brand__mark" width="38" height="38">
+        <span class="brand__text">
+          <span class="brand__name">Диадент</span>
+          <span class="brand__sub">ООО «Диа Дент» · Бендеры</span>
+        </span>
+      </a>
+
+      <nav class="nav" aria-label="Основная навигация">
+        <a href="#services" class="nav__link">Услуги</a>
+        <a href="#booking" class="nav__link">Запись 21:00–22:00</a>
+        <a href="#process" class="nav__link">Как проходит приём</a>
+        <a href="#faq" class="nav__link">Вопросы</a>
+        <a href="#location" class="nav__link">Адрес и карта</a>
+      </nav>
+
+      <div class="header-actions">
+        <div class="header-phone">
+          <a href="tel:+37355222593" class="header-phone__num tabular">0 (552) 2-25-93</a>
+          <span class="header-phone__note">Запись 21:00–22:00 (Вс–Чт)</span>
+        </div>
+        <a href="#booking" class="btn btn--primary btn--sm" id="header-book-btn">Записаться</a>
+        <button
+          type="button"
+          class="burger"
+          id="burger-btn"
+          aria-label="Открыть меню"
+          aria-expanded="false"
+          aria-controls="mobile-menu"
+        >
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="3" y1="7" x2="21" y2="7"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="17" x2="21" y2="17"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div class="mobile-menu" id="mobile-menu" aria-hidden="true">
+    <nav class="mobile-menu__links" aria-label="Мобильное меню">
+      <a href="#services" class="mobile-menu__link">Услуги: пломбы, коронки, импланты</a>
+      <a href="#booking" class="mobile-menu__link">Правила записи (21:00–22:00)</a>
+      <a href="#process" class="mobile-menu__link">Как проходит приём</a>
+      <a href="#faq" class="mobile-menu__link">Частые вопросы</a>
+      <a href="#location" class="mobile-menu__link">Адрес и карта</a>
+    </nav>
+    <div class="mobile-menu__footer">
+      <a href="tel:+37355222593" class="btn btn--primary tabular">Позвонить: 0 (552) 2-25-93</a>
+      <a href="tel:+37377865796" class="btn btn--secondary tabular">Мобильный: 0 (778) 65-796</a>
+    </div>
+  </div>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero__grid">
+          <div class="hero__content">
+            <div class="hero__location">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                <circle cx="12" cy="10" r="3"></circle>
+              </svg>
+              <span>г. Бендеры, Борисовка · ул. 50 лет ВЛКСМ, 6А</span>
+            </div>
+
+            <h1 class="hero__title">Стоматология «Диадент»: пломбы, коронки и импланты</h1>
+
+            <p class="hero__desc">
+              Бережное восстановление зубов в микрорайоне Борисовка — напротив школы №&nbsp;13. Спокойный приём по предварительной записи без спешки и очередей.
+            </p>
+
+            <div class="hero__actions">
+              <a href="#booking" class="btn btn--primary" id="hero-book-btn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                </svg>
+                Как записаться на приём
+              </a>
+              <a href="#services" class="btn btn--secondary" id="hero-services-btn">Направления лечения</a>
+            </div>
+
+            <div class="hero-status" role="status" aria-live="polite">
+              <span class="status-dot" id="hero-status-dot" aria-hidden="true"></span>
+              <div>
+                <div class="hero-status__title" id="hero-status-title">Запись строго с 21:00 до 22:00 (кроме Пт и Сб)</div>
+                <div class="hero-status__meta tabular" id="hero-status-meta">
+                  Телефон записи: 0 (552) 2-25-93. Загружаем точное время в Бендерах…
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero__media">
+            <div class="hero__frame">
+              <img
+                src="assets/hero-clinic.jpg"
+                alt="Светлый современный стоматологический кабинет в спокойных тёплых тонах"
+                width="1024"
+                height="768"
+                fetchpriority="high"
+              >
+            </div>
+            <div class="hero__caption">
+              <span>ООО «Диа Дент» · микрорайон Борисовка</span>
+              <span>Ориентир: напротив школы № 13</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3 Core Specialization Pillars -->
+        <div class="pillars">
+          <a href="#services" class="pillar" data-open-service="tab-fillings">
+            <span class="pillar__num">01</span>
+            <span class="pillar__title">Пломбы и реставрация</span>
+            <span class="pillar__text">Лечение кариеса и восстановление формы зуба световыми материалами.</span>
+          </a>
+          <a href="#services" class="pillar" data-open-service="tab-crowns">
+            <span class="pillar__num">02</span>
+            <span class="pillar__title">Коронки и протезирование</span>
+            <span class="pillar__text">Металлокерамика и цирконий для прочности и естественной эстетики.</span>
+          </a>
+          <a href="#services" class="pillar" data-open-service="tab-implants">
+            <span class="pillar__num">03</span>
+            <span class="pillar__title">Имплантация зубов</span>
+            <span class="pillar__text">Надёжное восстановление утраченных зубов без обточки соседних.</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="section section--surface" id="services">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow">Специализация клиники</span>
+          <h2>Три ключевых направления лечения</h2>
+          <p class="lead">
+            Мы сосредоточены на том, что возвращает зубам здоровье и полноценную функцию на долгие годы: терапевтическом лечении, протезировании коронками и имплантации.
+          </p>
+        </div>
+
+        <div class="service-tabs" role="tablist" aria-label="Направления стоматологии Диадент">
+          <button
+            type="button"
+            class="service-tab"
+            role="tab"
+            id="tab-fillings"
+            aria-selected="true"
+            aria-controls="panel-fillings"
+            tabindex="0"
+          >
+            Пломбы
+          </button>
+          <button
+            type="button"
+            class="service-tab"
+            role="tab"
+            id="tab-crowns"
+            aria-selected="false"
+            aria-controls="panel-crowns"
+            tabindex="-1"
+          >
+            Коронки
+          </button>
+          <button
+            type="button"
+            class="service-tab"
+            role="tab"
+            id="tab-implants"
+            aria-selected="false"
+            aria-controls="panel-implants"
+            tabindex="-1"
+          >
+            Импланты
+          </button>
+        </div>
+
+        <!-- Panel 1: Fillings -->
+        <div class="service-panel" role="tabpanel" id="panel-fillings" aria-labelledby="tab-fillings">
+          <div class="service-panel__grid">
+            <div>
+              <h3>Пломбы и терапевтическое восстановление</h3>
+              <p class="service-panel__lead">
+                Аккуратное удаление поражённых тканей и послойное восстановление зуба современными светоотверждаемыми композитами с точным подбором оттенка и прикуса.
+              </p>
+
+              <ul class="service-list">
+                <li class="service-list__item">
+                  <span class="service-list__icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  </span>
+                  <div>
+                    <div class="service-list__title">Лечение кариеса любой глубины</div>
+                    <p class="service-list__desc">Максимальное сохранение здоровых тканей зуба и герметичное закрытие полости.</p>
+                  </div>
+                </li>
+                <li class="service-list__item">
+                  <span class="service-list__icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  </span>
+                  <div>
+                    <div class="service-list__title">Эстетическая световая реставрация</div>
+                    <p class="service-list__desc">Восстановление сколов, контактных пунктов и естественной анатомии жевательных и передних зубов.</p>
+                  </div>
+                </li>
+                <li class="service-list__item">
+                  <span class="service-list__icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  </span>
+                  <div>
+                    <div class="service-list__title">Замена старых и просевших пломб</div>
+                    <p class="service-list__desc">Устранение микрощелей, вторичного кариеса и дискомфорта при жевании.</p>
+                  </div>
+                </li>
+              </ul>
+            </div>
+
+            <aside class="service-aside">
+              <div class="service-meta-row">
+                <span class="service-meta-label">Когда обращаться</span>
+                <span class="service-meta-value">Реакция на сладкое/холодное, потемнение эмали, скол зуба или старой пломбы</span>
+              </div>
+              <div class="service-meta-row">
+                <span class="service-meta-label">Сколько визитов</span>
+                <span class="service-meta-value">Обычно за 1 приём (при глубоком воспалении — по показаниям врача)</span>
+              </div>
+              <div class="price-note">
+                <strong>Стоимость лечения</strong>
+                Точная цена рассчитывается после очного осмотра и зависит от объёма восстановления. Ориентиры можно уточнить при записи по телефону.
+              </div>
+              <a href="#booking" class="btn btn--primary">Записаться на осмотр</a>
+            </aside>
+          </div>
+        </div>
+
+        <!-- Panel 2: Crowns -->
+        <div class="service-panel" role="tabpanel" id="panel-crowns" aria-labelledby="tab-crowns" hidden>
+          <div class="service-panel__grid">
+            <div>
+              <h3>Коронки и несъёмное протезирование</h3>
+              <p class="service-panel__lead">
+                Когда зуб разрушен больше чем наполовину, обычная пломба уже не защитит его от раскола. Коронка равномерно распределяет жевательную нагрузку и возвращает естественный вид улыбке.
+              </p>
+
+              <ul class="service-list">
+                <li class="service-list__item">
+                  <span class="service-list__icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  </span>
+                  <div>
+                    <div class="service-list__title">Металлокерамические коронки</div>
+                    <p class="service-list__desc">Проверенное временем, прочное и доступное решение для жевательных и передних зубов.</p>
+                  </div>
+                </li>
+                <li class="service-list__item">
+                  <span class="service-list__icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  </span>
+                  <div>
+                    <div class="service-list__title">Безметалловые коронки (диоксид циркония)</div>
+                    <p class="service-list__desc">Высокая прочность, биосовместимость с десной и естественная светопроницаемость без тёмного края.</p>
+                  </div>
+                </li>
+                <li class="service-list__item">
+                  <span class="service-list__icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  </span>
+                  <div>
+                    <div class="service-list__title">Мостовидные конструкции и коронки на имплантах</div>
+                    <p class="service-list__desc">Точная посадка по слепкам с проверкой комфорта смыкания зубов.</p>
+                  </div>
+                </li>
+              </ul>
+            </div>
+
+            <aside class="service-aside">
+              <div class="service-meta-row">
+                <span class="service-meta-label">Когда рекомендуют</span>
+                <span class="service-meta-value">Значительное разрушение зуба, защита после лечения каналов, замена старых коронок</span>
+              </div>
+              <div class="service-meta-row">
+                <span class="service-meta-label">Этапы</span>
+                <span class="service-meta-value">Осмотр и план → подготовка и слепки → примерка и фиксация</span>
+              </div>
+              <div class="price-note">
+                <strong>Стоимость протезирования</strong>
+                Зависит от выбранного материала коронки и объёма подготовки зуба. Врач озвучит план и итоговую смету на консультации.
+              </div>
+              <a href="#booking" class="btn btn--primary">Записаться на консультацию</a>
+            </aside>
+          </div>
+        </div>
+
+        <!-- Panel 3: Implants -->
+        <div class="service-panel" role="tabpanel" id="panel-implants" aria-labelledby="tab-implants" hidden>
+          <div class="service-panel__grid">
+            <div>
+              <h3>Имплантация зубов</h3>
+              <p class="service-panel__lead">
+                Физиологичный способ восстановить один или несколько утраченных зубов. Имплантат берёт на себя роль корня, предотвращает убыль костной ткани и не требует обточки здоровых соседних зубов.
+              </p>
+
+              <ul class="service-list">
+                <li class="service-list__item">
+                  <span class="service-list__icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  </span>
+                  <div>
+                    <div class="service-list__title">Восстановление одиночного зуба</div>
+                    <p class="service-list__desc">Установка титанового имплантата с последующей фиксацией индивидуальной коронки.</p>
+                  </div>
+                </li>
+                <li class="service-list__item">
+                  <span class="service-list__icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  </span>
+                  <div>
+                    <div class="service-list__title">Опора для несъёмных конструкций</div>
+                    <p class="service-list__desc">Надёжное восстановление жевательной группы зубов без съёмных протезов.</p>
+                  </div>
+                </li>
+                <li class="service-list__item">
+                  <span class="service-list__icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  </span>
+                  <div>
+                    <div class="service-list__title">Прогнозируемое поэтапное ведение</div>
+                    <p class="service-list__desc">Тщательная диагностика до вмешательства, бережная установка под местной анестезией и контроль приживления.</p>
+                  </div>
+                </li>
+              </ul>
+            </div>
+
+            <aside class="service-aside">
+              <div class="service-meta-row">
+                <span class="service-meta-label">Главное преимущество</span>
+                <span class="service-meta-value">Соседние здоровые зубы остаются нетронутыми, а жевание ощущается естественно</span>
+              </div>
+              <div class="service-meta-row">
+                <span class="service-meta-label">Этапы</span>
+                <span class="service-meta-value">Консультация и диагностика → установка импланта → период приживления → установка коронки</span>
+              </div>
+              <div class="price-note">
+                <strong>Стоимость имплантации</strong>
+                Рассчитывается индивидуально после осмотра и оценки состояния костной ткани. Подробности — на приёме или при записи.
+              </div>
+              <a href="#booking" class="btn btn--primary">Уточнить и записаться</a>
+            </aside>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Strict Booking Window Section -->
+    <section class="section" id="booking">
+      <div class="container">
+        <div class="booking-card reveal">
+          <div class="booking-card__grid">
+            <div>
+              <span class="eyebrow">Правила записи на приём</span>
+              <h2>Звоните строго с&nbsp;21:00 до&nbsp;22:00</h2>
+              <p class="booking-card__intro">
+                Чтобы во время дневного приёма врач не отвлекался от пациентов, запись ведётся в выделенный вечерний час — <strong>с воскресенья по четверг</strong>. В пятницу и субботу запись не проводится.
+              </p>
+
+              <!-- Live Status Widget -->
+              <div class="live-box" role="status" aria-live="polite">
+                <div class="live-box__top">
+                  <span class="live-badge" id="booking-live-badge">
+                    <span class="live-badge__dot" aria-hidden="true"></span>
+                    <span id="booking-live-badge-text">Проверяем время…</span>
+                  </span>
+                  <span class="live-clock tabular" id="booking-bendery-clock">Время в Бендерах</span>
+                </div>
+                <div class="live-box__countdown tabular" id="booking-countdown">Окно записи: 21:00–22:00</div>
+                <div class="live-box__sub" id="booking-countdown-sub">Воскресенье – Четверг · Пятница и Суббота — выходные для записи</div>
+              </div>
+
+              <!-- 7-day Visual Schedule Strip -->
+              <div class="week-strip" aria-label="Дни приёма звонков для записи">
+                <div class="week-day week-day--active" data-weekday="1">
+                  <span class="week-day__name">Пн</span>
+                  <span class="week-day__hours tabular">21–22</span>
+                </div>
+                <div class="week-day week-day--active" data-weekday="2">
+                  <span class="week-day__name">Вт</span>
+                  <span class="week-day__hours tabular">21–22</span>
+                </div>
+                <div class="week-day week-day--active" data-weekday="3">
+                  <span class="week-day__name">Ср</span>
+                  <span class="week-day__hours tabular">21–22</span>
+                </div>
+                <div class="week-day week-day--active" data-weekday="4">
+                  <span class="week-day__name">Чт</span>
+                  <span class="week-day__hours tabular">21–22</span>
+                </div>
+                <div class="week-day week-day--off" data-weekday="5">
+                  <span class="week-day__name">Пт</span>
+                  <span class="week-day__hours">нет</span>
+                </div>
+                <div class="week-day week-day--off" data-weekday="6">
+                  <span class="week-day__name">Сб</span>
+                  <span class="week-day__hours">нет</span>
+                </div>
+                <div class="week-day week-day--active" data-weekday="0">
+                  <span class="week-day__name">Вс</span>
+                  <span class="week-day__hours tabular">21–22</span>
+                </div>
+              </div>
+
+              <button type="button" class="btn booking-reminder-btn" id="download-ics-btn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                  <line x1="16" y1="2" x2="16" y2="6"></line>
+                  <line x1="8" y1="2" x2="8" y2="6"></line>
+                  <line x1="3" y1="10" x2="21" y2="10"></line>
+                </svg>
+                Добавить напоминание на 21:00 в календарь (.ics)
+              </button>
+            </div>
+
+            <!-- Phone Cards -->
+            <div class="phone-stack">
+              <div class="phone-card">
+                <span class="phone-card__label">Основной номер для записи</span>
+                <a href="tel:+37355222593" class="phone-card__number tabular">0 (552) 2-25-93</a>
+                <p class="phone-card__hint">Городской телефон (Бендеры). Звонить строго с 21:00 до 22:00, кроме пятницы и субботы.</p>
+                <div class="phone-card__actions">
+                  <a href="tel:+37355222593" class="btn btn--primary" id="call-landline-btn">Позвонить</a>
+                  <button
+                    type="button"
+                    class="btn btn--secondary"
+                    id="copy-landline-btn"
+                    data-copy="0 (552) 2-25-93"
+                    data-copy-label="Номер записи скопирован"
+                  >
+                    Скопировать
+                  </button>
+                </div>
+              </div>
+
+              <div class="phone-card phone-card--secondary">
+                <span class="phone-card__label">Мобильный номер (с визитки)</span>
+                <a href="tel:+37377865796" class="phone-card__number tabular">0 (778) 65-796</a>
+                <p class="phone-card__hint">Дополнительный контактный номер клиники ООО «Диа Дент».</p>
+                <div class="phone-card__actions">
+                  <a href="tel:+37377865796" class="btn btn--ghost" id="call-mobile-btn">Позвонить</a>
+                  <button
+                    type="button"
+                    class="btn btn--secondary"
+                    id="copy-mobile-btn"
+                    data-copy="0 (778) 65-796"
+                    data-copy-label="Мобильный номер скопирован"
+                  >
+                    Скопировать
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How Treatment Works -->
+    <section class="section section--sage" id="process">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow">Порядок обращения</span>
+          <h2>Как проходит приём в «Диадент»</h2>
+          <p class="lead">
+            Понятная последовательность от первого звонка до готового результата — без скрытых доплат и лишних назначений.
+          </p>
+        </div>
+
+        <div class="process-layout">
+          <ol class="steps reveal">
+            <li class="step-card">
+              <span class="step-card__num" aria-hidden="true">1</span>
+              <div>
+                <h3 class="step-card__title">Звонок в окно записи (21:00–22:00)</h3>
+                <p class="step-card__text">Позвоните по номеру 0 (552) 2-25-93 с воскресенья по четверг, коротко опишите задачу (пломба, коронка или имплант) и согласуйте удобное время визита.</p>
+              </div>
+            </li>
+            <li class="step-card">
+              <span class="step-card__num" aria-hidden="true">2</span>
+              <div>
+                <h3 class="step-card__title">Очный осмотр и план лечения</h3>
+                <p class="step-card__text">Врач оценивает состояние зуба, объясняет варианты восстановления, количество визитов и ориентировочную стоимость до начала работы.</p>
+              </div>
+            </li>
+            <li class="step-card">
+              <span class="step-card__num" aria-hidden="true">3</span>
+              <div>
+                <h3 class="step-card__title">Комфортное лечение или протезирование</h3>
+                <p class="step-card__text">Бережная работа с надёжной анестезией, точная подгонка по прикусу и контроль эстетики.</p>
+              </div>
+            </li>
+            <li class="step-card">
+              <span class="step-card__num" aria-hidden="true">4</span>
+              <div>
+                <h3 class="step-card__title">Рекомендации по уходу</h3>
+                <p class="step-card__text">Вы получаете понятные рекомендации, чтобы пломба, коронка или имплантат служили максимально долго.</p>
+              </div>
+            </li>
+          </ol>
+
+          <div class="process-visual reveal">
+            <div class="process-visual__frame">
+              <img
+                src="assets/dental-care.jpg"
+                alt="Деталь стоматологической коронки на льняной салфетке в спокойном естественном освещении"
+                width="1024"
+                height="768"
+              >
+            </div>
+            <div class="process-visual__note">
+              <div class="process-visual__note-title">Фокус на качестве, а не на потоке</div>
+              <p class="process-visual__note-text">
+                Выделенный час для записи позволяет врачу полностью концентрироваться на каждом пациенте во время приёма.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="section section--surface" id="faq">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow">Ответы на частые вопросы</span>
+          <h2>Что полезно знать перед звонком</h2>
+        </div>
+
+        <div class="faq-list reveal">
+          <div class="faq-item" data-open="true">
+            <button type="button" class="faq-trigger" id="faq-q1" aria-expanded="true" aria-controls="faq-a1">
+              <span>Почему запись ведётся строго с 21:00 до 22:00 и не работает в пятницу и субботу?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-panel" id="faq-a1" role="region" aria-labelledby="faq-q1">
+              Такой график позволяет не прерывать лечение пациентов днём на телефонные звонки. Звонить для записи нужно строго с 21:00 до 22:00 в воскресенье, понедельник, вторник, среду или четверг по номеру 0 (552) 2-25-93. Вы можете нажать кнопку «Добавить напоминание на 21:00» выше, чтобы телефон напомнил вам за 5 минут до открытия линии.
+            </div>
+          </div>
+
+          <div class="faq-item" data-open="false">
+            <button type="button" class="faq-trigger" id="faq-q2" aria-expanded="false" aria-controls="faq-a2">
+              <span>Что лучше выбрать при сильном разрушении зуба — пломбу или коронку?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-panel" id="faq-a2" role="region" aria-labelledby="faq-q2" hidden>
+              Если сохранена большая часть собственных стенок зуба, обычно достаточно качественной световой пломбы. Когда разрушено более половины коронки зуба или зуб ранее был депульпирован, надёжнее защитить его коронкой — это предотвратит скол корня. Окончательную рекомендацию врач даст на очном осмотре.
+            </div>
+          </div>
+
+          <div class="faq-item" data-open="false">
+            <button type="button" class="faq-trigger" id="faq-q3" aria-expanded="false" aria-controls="faq-a3">
+              <span>Сколько времени занимает установка имплантата?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-panel" id="faq-a3" role="region" aria-labelledby="faq-q3" hidden>
+              Имплантация проходит в несколько этапов: сначала проводится осмотр и планирование, затем установка имплантата под местной анестезией, после чего требуется время для его приживления, и завершающий шаг — фиксация постоянной коронки. Точные сроки зависят от клинической ситуации и обсуждаются на консультации.
+            </div>
+          </div>
+
+          <div class="faq-item" data-open="false">
+            <button type="button" class="faq-trigger" id="faq-q4" aria-expanded="false" aria-controls="faq-a4">
+              <span>Как вас проще всего найти на Борисовке?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-panel" id="faq-a4" role="region" aria-labelledby="faq-q4" hidden>
+              Клиника находится по адресу: г. Бендеры (микрорайон Борисовка), ул. 50 лет ВЛКСМ, 6А. Самый удобный ориентир — здание расположено прямо напротив школы № 13. Ниже на странице есть интерактивная карта и кнопки для построения маршрута в Google Maps и Яндекс Картах.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Location & Map Section -->
+    <section class="section" id="location">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow">Контакты и проезд</span>
+          <h2>Как нас найти в Бендерах</h2>
+        </div>
+
+        <div class="location-grid reveal">
+          <div class="location-card">
+            <div class="location-details">
+              <div class="detail-block">
+                <div class="detail-block__label">Адрес клиники</div>
+                <div class="detail-block__value">г. Бендеры (микрорайон Борисовка), ул. 50 лет ВЛКСМ, 6А</div>
+                <div class="detail-block__sub">Ориентир: напротив школы № 13</div>
+              </div>
+
+              <div class="detail-block">
+                <div class="detail-block__label">Юридическое название</div>
+                <div class="detail-block__value">Стоматология «Диадент» (ООО «Диа Дент»)</div>
+              </div>
+
+              <div class="detail-block">
+                <div class="detail-block__label">Телефоны</div>
+                <div class="detail-block__value tabular">
+                  <a href="tel:+37355222593">0 (552) 2-25-93</a> — запись (21:00–22:00, кроме Пт и Сб)
+                </div>
+                <div class="detail-block__sub tabular">
+                  <a href="tel:+37377865796">0 (778) 65-796</a> — мобильный номер с визитки
+                </div>
+              </div>
+            </div>
+
+            <div class="location-actions">
+              <a
+                href="https://www.google.com/maps/search/?api=1&query=46.828914,29.457905"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn--primary btn--sm"
+                id="route-google-btn"
+              >
+                Маршрут в Google Maps
+              </a>
+              <a
+                href="https://yandex.ru/maps/?pt=29.457905,46.828914&z=17&l=map"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn--secondary btn--sm"
+                id="route-yandex-btn"
+              >
+                Яндекс Карты
+              </a>
+              <button
+                type="button"
+                class="btn btn--ghost btn--sm"
+                id="copy-address-btn"
+                data-copy="г. Бендеры, ул. 50 лет ВЛКСМ, 6А (напротив школы № 13)"
+                data-copy-label="Адрес скопирован"
+              >
+                Скопировать адрес
+              </button>
+            </div>
+          </div>
+
+          <div class="map-frame">
+            <iframe
+              title="Карта проезда: стоматология Диадент, г. Бендеры, ул. 50 лет ВЛКСМ, 6А"
+              src="https://www.openstreetmap.org/export/embed.html?bbox=29.4534%2C46.8261%2C29.4624%2C46.8317&amp;layer=mapnik&amp;marker=46.828914%2C29.457905"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+            ></iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="site-footer__grid">
+        <div>
+          <div class="site-footer__brand">Диадент</div>
+          <p class="site-footer__text">
+            ООО «Диа Дент». Стоматология в г. Бендеры (микрорайон Борисовка): пломбы, коронки и импланты.
+          </p>
+        </div>
+
+        <div>
+          <div class="site-footer__heading">Запись на приём</div>
+          <ul class="site-footer__list tabular">
+            <li>Строго с 21:00 до 22:00 (кроме Пт и Сб)</li>
+            <li><a href="tel:+37355222593">0 (552) 2-25-93</a> (основной)</li>
+            <li><a href="tel:+37377865796">0 (778) 65-796</a> (мобильный)</li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="site-footer__heading">Адрес</div>
+          <ul class="site-footer__list">
+            <li>г. Бендеры, микрорайон Борисовка</li>
+            <li>ул. 50 лет ВЛКСМ, 6А</li>
+            <li>Напротив школы № 13</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="site-footer__bottom">
+        <span>© ООО «Диа Дент» («Диадент»). Все права защищены.</span>
+        <span>Информация на сайте носит ознакомительный характер и не заменяет очную консультацию врача.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Sticky Mobile Quick-Call Bar -->
+  <div class="mobile-call-bar" aria-label="Быстрый звонок для записи">
+    <div class="mobile-call-bar__inner">
+      <div class="mobile-call-bar__info">
+        <span class="mobile-call-bar__label">Диадент · Борисовка</span>
+        <span class="mobile-call-bar__time" id="mobile-bar-status">Запись 21:00–22:00 (Вс–Чт)</span>
+      </div>
+      <a href="tel:+37355222593" class="btn btn--primary btn--sm tabular">Позвонить</a>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="scripts/booking.js" defer></script>
+  <script src="scripts/ui.js" defer></script>
+</body>
+</html>
